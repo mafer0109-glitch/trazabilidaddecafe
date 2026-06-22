@@ -1,57 +1,61 @@
-# Sample Hardhat 3 Project (`node:test` and `viem`)
 
-This project showcases a Hardhat 3 project using the native Node.js test runner (`node:test`) and the `viem` library for Ethereum interactions.
-
-To learn more about Hardhat 3, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3](https://hardhat.org/hardhat3-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
-
-## Project Overview
-
-This example project includes:
-
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using [`node:test`](nodejs.org/api/test.html), the new Node.js native test runner, and [`viem`](https://viem.sh/).
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
-
-## Usage
-
-### Running Tests
-
-To run all the tests in the project, execute the following command:
-
-```shell
-npx hardhat test
 ```
+🌱 Sistema de Registro de Trazabilidad de Café en Blockchain
 
-You can also selectively run the Solidity or `node:test` tests:
+## 📌 Descripción del proyecto
 
-```shell
-npx hardhat test solidity
-npx hardhat test nodejs
-```
+Este proyecto implementa un sistema de trazabilidad para café de altura utilizando tecnología blockchain y contratos inteligentes en Solidity.  
 
-### Make a deployment to Sepolia
+Permite registrar y seguir el ciclo de vida de un lote de café desde la cosecha hasta su comercialización, garantizando transparencia, inmutabilidad y confianza en la cadena de suministro.
 
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
+El sistema está contenedorizado con Docker para facilitar su despliegue y puede integrarse con entornos en la nube como AWS.
 
-To run the deployment to a local chain:
+---
 
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
-```
+## 🎯 Objetivo
 
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
+- Implementar trazabilidad completa de lotes de café.
+- Registrar cada etapa del proceso productivo en blockchain.
+- Garantizar integridad y transparencia de los datos.
+- Facilitar despliegue mediante Docker.
+- Preparar el sistema para integración en nube (AWS).
 
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
+---
 
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
+## 🏗️ Arquitectura del sistema
 
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
-```
+El sistema está compuesto por:
 
-After setting the variable, you can run the deployment with the Sepolia network:
+- 📜 Smart Contracts en Solidity (RegistroTrazabilidad.sol)
+- ⚙️ Hardhat como entorno de desarrollo blockchain
+- 🧪 Red local de Ethereum para pruebas
+- 🐳 Docker para contenerización del sistema
+- ☁️ Preparación para despliegue en AWS
 
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
-```
+---
+
+## 🔧 Tecnologías utilizadas
+
+- Solidity ^0.8.x  
+- Hardhat  
+- Node.js  
+- Ethereum (Red local / testnet)  
+- Viem / Ethers.js  
+- Docker  
+
+---
+
+## 📁 Estructura del proyecto
+
+```bash
+/contracts
+  └── RegistroTrazabilidad.sol
+/scripts
+  └── deploy.js
+/test
+  └── pruebas del contrato
+
+Dockerfile
+hardhat.config.js
+package.json
+README.md
